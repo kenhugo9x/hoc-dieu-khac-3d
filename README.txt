@@ -1,22 +1,16 @@
-HỌC ĐIÊU KHẮC 3D – WEB APP PWA
+HOC DIEU KHAC 3D – WEB APP 1.9
 
-CÁCH ĐƯA LÊN INTERNET ĐỂ CÀI SHORTCUT:
-1. Giải nén thư mục này.
-2. Tạo một repository GitHub mới (ví dụ hoc-3d).
-3. Tải toàn bộ 5 tệp trong thư mục lên repository: index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png.
-4. Trong GitHub: Settings > Pages > Deploy from a branch > chọn main và /(root) > Save.
-5. Đợi GitHub Pages tạo địa chỉ HTTPS.
-6. Mở địa chỉ đó bằng Chrome trên Xiaomi Pad 5 Pro.
-7. Chọn menu ⋮ > Add to Home screen (hoặc Install app nếu hiện).
-8. Mở biểu tượng Học 3D ngoài màn hình chính.
+Cap nhat 1.9:
+- Them bai huong dan dua anh tham chieu vao Nomad Sculpt.
+- Huong dan Import, Reference Image, Transform, Opacity, Overlay va luu Camera View.
+- Them bai tap dung silhouette tu anh ngua nhin ngang.
+- Tang cache Service Worker len hoc-3d-v9 de nhan tai nguyen moi.
+- Giu nguyen khoa localStorage sculpt3d-data de bao toan tien do hoc.
 
-LƯU Ý:
-- Đây là bản PWA chạy trên trình duyệt; cần HTTPS để cài như ứng dụng và dùng offline.
-- Tiến độ lưu trên bộ nhớ trình duyệt của thiết bị. Dùng mục Sao lưu > Xuất dữ liệu để lưu JSON định kỳ.
-- Nếu xóa dữ liệu trình duyệt hoặc đổi thiết bị, hãy nhập file JSON sao lưu.
+Cach cap nhat GitHub Pages:
+1. Giai nen ZIP.
+2. Mo repository hoc-dieu-khac-3d > Add file > Upload files.
+3. Chon toan bo file trong thu muc giai nen, sau do Commit changes.
+4. Cho GitHub Pages deploy; mo lai app co ket noi Internet de kiem tra version.json.
 
-BẢN 1.1: Thêm mục Công cụ Nomad Sculpt: thư viện tra cứu theo nhóm, mô tả công dụng, khi nào dùng, cách sử dụng cơ bản và tìm kiếm.
-
-BẢN 1.2: Thêm 6 hình minh họa khái niệm cho Clay, Inflate/Layer, Move/Drag, Smooth, Crease và Mask. Hình minh họa không phải ảnh chụp giao diện ứng dụng; cần giữ các tệp .webp cùng thư mục khi triển khai. Service worker cập nhật cache lên v3.
-
-Ban 1.5: Bo sung hinh minh hoa rieng cho toan bo thu vien 39 cong cu. Hinh la minh hoa khai niem, khong phai anh chup giao dien Nomad Sculpt.
+Luu y: Khong xoa du lieu Chrome/app. Reference Image la anh tham chieu tren Background, khong phai mesh 3D.
