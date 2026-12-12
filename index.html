@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#151923"><meta name="description" content="Sổ học điêu khắc 3D và in 3D">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Học 3D – Sổ tiến độ</title>
+<style>
+:root{--bg:#10141d;--panel:#1b2230;--panel2:#222c3c;--text:#f4f6fb;--muted:#aab4c5;--gold:#e4b84c;--green:#5ed3a0;--line:#354154}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#111827,#0d1118 65%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:24px 18px 18px;background:#151923;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}
+h1{font-size:22px;margin:0 0 5px}header p{margin:0;color:var(--muted);font-size:13px}
+main{max-width:760px;margin:auto;padding:16px; padding-bottom:90px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:15px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px}
+.stat b{font-size:22px;display:block;color:var(--gold)}.stat span{font-size:12px;color:var(--muted)}
+.progress{height:9px;background:#30394a;border-radius:20px;overflow:hidden;margin:10px 0 4px}.bar{height:100%;width:0;background:linear-gradient(90deg,#d6a83c,#5ed3a0);transition:width .2s}
+h2{font-size:17px;margin:20px 2px 10px}.week{margin-bottom:12px}.weekhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}.weekhead strong{color:var(--gold)}
+.lesson{display:flex;gap:11px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}.lesson input{width:21px;height:21px;accent-color:#54c995;flex-shrink:0;margin-top:2px}.lesson label{flex:1;line-height:1.35}.lesson small{display:block;color:var(--muted);margin-top:4px;font-size:12px}.lesson.done label{text-decoration:line-through;color:#8e9aaa}
+.tabs{display:flex;gap:8px;overflow:auto;padding:4px 0 12px}.tab{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:20px;padding:9px 13px;white-space:nowrap}.tab.active{background:var(--gold);color:#171717;border-color:var(--gold);font-weight:700}
+textarea,input[type=text],input[type=date]{width:100%;background:#111722;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px;font:inherit;margin:5px 0 10px}
+button{cursor:pointer}.primary{background:var(--gold);border:0;border-radius:11px;padding:11px 15px;font-weight:700;color:#171717}.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:11px;padding:10px 13px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.hint{color:var(--muted);font-size:12px;line-height:1.5}.toolcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px;margin:10px 0}
+.toolcard h3{font-size:15px;margin:0 0 7px;color:var(--gold)}
+.tool-vi{display:inline-block;margin-left:7px;color:#e8e2d2;font-size:13px;font-weight:500}
+.tool-vi::before{content:"· ";color:var(--muted)}
+.tool-example-wrap{position:relative;width:100%;max-width:360px;margin:8px 0 12px}.tool-example{width:100%;display:block;border-radius:11px;border:1px solid var(--line);background:#151923;margin:0}.tool-example-title{position:absolute;left:8px;right:8px;top:8px;padding:7px 10px;border-radius:8px;background:rgba(10,14,22,.88);border:1px solid rgba(228,184,76,.55);color:#fff;font-size:13px;font-weight:700;line-height:1.3;text-shadow:0 1px 2px #000}.tool-example-title span{color:#f0ca69;font-weight:600}
+.tool-example-note{font-size:11px;color:var(--muted);margin:-5px 0 10px}
+.toolcard p{margin:5px 0;line-height:1.45}
+.toolcard b{color:#dce4f2}.tag{display:inline-block;background:#30394a;color:#e8d39a;border-radius:20px;padding:3px 8px;font-size:11px;margin:2px 3px 5px 0}
+.searchbox{position:sticky;top:105px;z-index:2;background:var(--bg);padding:7px 0}
+.milestone{padding:12px 0;border-top:1px solid var(--line)}.milestone strong{display:block;margin-bottom:4px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:22px}
+</style></head>
+<body>
+<header><h1>🗿 Học điêu khắc 3D</h1><p>Sổ học tập • Nomad Sculpt · Blender · Cura</p></header>
+<main>
+<section id="home">
+<div class="stats"><div class="stat"><b id="count">0/14</b><span>Bài hoàn thành</span></div><div class="stat"><b id="percent">0%</b><span>Tiến độ</span></div><div class="stat"><b>8 tuần</b><span>Lộ trình</span></div></div>
+<div class="progress"><div class="bar" id="bar"></div></div><div class="hint">Đánh dấu bài đã hoàn thành. Tiến độ được lưu trên thiết bị này.</div>
+<div id="curriculum"></div></section>
+<section id="products" hidden><h2>Mốc sản phẩm</h2><div id="milestones" class="card"></div></section>
+<section id="tools" hidden>
+<h2>Thư viện công cụ Nomad Sculpt</h2>
+<p class="hint">Tra cứu theo nhóm. Tên công cụ giữ theo giao diện tiếng Anh; phần mô tả giải thích bằng tiếng Việt. Một số vị trí/nút có thể khác nhẹ tùy phiên bản.</p>
+<div class="searchbox"><input type="text" id="toolSearch" placeholder="Tìm công cụ: Clay, Mask, Tube, Gizmo..."></div>
+<div id="toolLibrary"></div>
+</section>
+<section id="diary" hidden><h2>Nhật ký thực hành</h2><div class="card"><label>Ngày học</label><input type="date" id="date"><label>Bài đang học</label><input type="text" id="topic" placeholder="Ví dụ: Bài 1 – Làm quen giao diện"><label>Đã làm được</label><textarea id="achieved" rows="3" placeholder="Ghi lại thao tác đã thực hiện..."></textarea><label>Vướng mắc / câu hỏi</label><textarea id="problem" rows="3" placeholder="Ghi điều chưa hiểu để hỏi khi gửi ảnh..."></textarea><button class="primary" id="saveDiary">Lưu nhật ký</button></div><div id="entries"></div></section>
+<section id="backup" hidden><h2>Dữ liệu & cài đặt</h2><div class="card"><p>Xuất bản sao để chuyển sang thiết bị khác hoặc lưu dự phòng.</p><div class="row"><button class="primary" id="export">Xuất dữ liệu</button><button class="secondary" id="importBtn">Nhập dữ liệu</button><input type="file" id="importFile" accept="application/json" hidden></div><hr style="border-color:var(--line);margin:16px 0"><p class="hint">Nếu xóa dữ liệu trình duyệt hoặc đổi máy, hãy xuất bản sao trước. Bản web app cần được đặt trên hosting HTTPS để cài như ứng dụng.</p></div></section>
+<nav class="tabs" aria-label="Điều hướng"><button class="tab active" data-tab="home">Bài học</button><button class="tab" data-tab="tools">Công cụ</button><button class="tab" data-tab="products">Sản phẩm</button><button class="tab" data-tab="diary">Nhật ký</button><button class="tab" data-tab="backup">Sao lưu</button></nav>
+<footer>Học chậm mà chắc • Hoàn thành mô hình thật rồi mới chuyển bài</footer>
+</main>
+<script>
+
+const toolGroups=[
+{group:"1. Nhóm điêu khắc bề mặt",items:[
+["Clay","Đắp hoặc thêm vật liệu lên bề mặt; Sub chuyển sang lấy/bớt vật liệu.","Dùng để dựng khối cơ, má, trán, mõm, vai và các phần lớn của tượng.","Chọn Clay → chỉnh Radius lớn và Intensity vừa → vuốt nhiều nét ngắn. Dùng Sub để khoét/lấy bớt. Tăng mật độ lưới khi nét bị vỡ."],
+["Brush","Đẩy/kéo bề mặt theo nét cọ, tạo biến dạng hoặc chi tiết tùy thiết lập.","Chỉnh dáng bề mặt, tạo gợn, nếp và các biến dạng cục bộ.","Chọn bán kính phù hợp → vuốt nhẹ theo hướng cần chỉnh; thử Sub để đảo chiều tác động."],
+["Layer","Tạo lớp đắp có độ cao tương đối ổn định; có thể làm nổi hoặc lõm bằng Sub.","Tạo lớp cơ, gờ môi, mí mắt hoặc hoa văn nổi có kiểm soát.","Chỉnh Radius/Intensity → đi nét từng lớp; tránh chồng quá nhiều nét tại một điểm."],
+["Inflate","Làm phồng vùng dưới cọ theo hướng bề mặt.","Tạo khối mềm như má, cơ, bắp hoặc phần thịt.","Dùng cọ lớn, cường độ thấp; chạm từng chút và quan sát silhouette."],
+["Smooth","Làm mượt bằng cách làm đều vị trí điểm lưới; có thể làm mất chi tiết nếu lạm dụng.","Làm mềm mối nối giữa các khối và sửa bề mặt gồ ghề.","Giữ thao tác ngắn, chỉ vuốt vùng cần nối. Nếu mô hình nhiều polygon, có thể cần tăng cường độ hoặc dùng tùy chọn smoothing phù hợp."],
+["Flatten","Làm phẳng vùng bề mặt theo mặt phẳng trung bình.","Tạo mặt phẳng ở móng, đế tượng, mặt phẳng cơ hoặc vùng cần góc cạnh.","Chọn cọ vừa → vuốt theo vùng cần phẳng; dùng Mask để bảo vệ khu vực lân cận."],
+["Planar","Tạo mặt phẳng rõ hơn theo mặt phẳng tham chiếu của vùng cọ.","Tạo mặt phẳng cứng, cạnh khối và bề mặt kỹ thuật.","Dùng các nét ngắn, kiểm tra từ nhiều góc; tránh áp dụng lên vùng cong cần giữ tự nhiên."],
+["Polish","Đánh bóng/làm đều bề mặt, giảm gồ ghề và làm sạch cảm giác bề mặt.","Hoàn thiện bề mặt sau khi dựng khối hoặc trước khi thêm chi tiết.","Dùng cường độ thấp đến vừa; không đánh bóng toàn bộ khi còn cần giữ cấu trúc giải phẫu."],
+["Crease","Tạo rãnh hoặc nếp lõm; Sub mode có thể đảo thành gờ nổi.","Tạo mí mắt, khóe miệng, nếp da, rãnh cơ và đường phân tách chi tiết.","Dùng bán kính nhỏ, cường độ thấp; kéo nét chậm và ngắn. Đừng khắc quá sâu nếu mô hình sẽ in nhỏ."],
+["Pinch","Kéo các điểm lưới sát nhau để làm sắc cạnh hoặc gom đường biên.","Làm sắc mí mắt, mép môi, rãnh và đường gấp.","Đi nét dọc theo cạnh cần sắc; kiểm tra lưới đủ dày để tránh răng cưa."],
+["Drag","Kéo bề mặt theo nét; vùng ảnh hưởng được cập nhật liên tục trong lúc kéo.","Kéo dài hình dạng tự do như tai, đuôi, sừng hoặc phần phụ mềm.","Dùng bán kính lớn và lực nhẹ; phù hợp tạo dáng thô, sau đó chỉnh bằng Smooth."],
+["Move","Nắm và di chuyển vùng bề mặt dưới cọ; hữu ích cho chỉnh hình lớn lẫn nhỏ.","Chỉnh tỷ lệ đầu, mõm, hàm, cổ, vai, chân và silhouette.","Chọn bán kính lớn để chỉnh khối lớn, nhỏ để chỉnh cục bộ; kéo từng đoạn ngắn và xem cả chính diện/nghiêng."],
+["Elastic","Kéo vùng bề mặt với độ chuyển tiếp mềm như cao su.","Chỉnh tỷ lệ lớn mà ít tạo vết gãy, ví dụ kéo dài cổ hoặc làm đầy thân.","Dùng bán kính lớn, lực thấp; kéo nhẹ rồi kiểm tra hình dáng tổng thể."],
+["Nudge","Đẩy nhẹ vùng bề mặt để tinh chỉnh vị trí mà không kéo quá mạnh.","Sửa lệch nhỏ ở môi, mí, tai, đường viền và chi tiết.","Dùng cọ nhỏ, thao tác từng chút; phù hợp bước tinh chỉnh cuối."]
+]},
+{group:"2. Nhóm tạo màu và vật liệu",items:[
+["Paint","Tô màu và thuộc tính vật liệu lên bề mặt; Sub thường chuyển sang xóa màu.","Tô màu mắt, da, lông, trang phục hoặc phân vùng màu để xem trước thiết kế.","Chọn màu/vật liệu → chỉnh kích thước cọ → tô nét. Màu hiển thị không đồng nghĩa mô hình đã có nhiều vật liệu in; máy FDM một màu không tự in màu."],
+["Smudge","Miết và hòa trộn màu/thuộc tính sơn giữa các vùng.","Làm mềm ranh giới màu hoặc hòa màu khi tạo bản trình bày.","Tô hai màu gần nhau rồi vuốt nhẹ qua ranh giới; không dùng để sửa hình học."],
+["Stamp","Đóng dấu alpha/hoa văn lên bề mặt theo mẫu.","Tạo vảy, lỗ chân lông, họa tiết, dấu bề mặt hoặc chi tiết lặp.","Chọn alpha phù hợp → chỉnh Scale/Rotation/Spacing → thử trên vùng nhỏ trước. Chi tiết quá nhỏ có thể không in ra."],
+["VDM","Dùng mẫu hình học dạng vector displacement để đắp hoặc khắc chi tiết có hình khối.","Tạo chi tiết nổi phức tạp nhanh hơn alpha màu thông thường.","Chọn VDM có sẵn → thử Sub/chiều tác động và kích thước trên bản sao trước."]
+]},
+{group:"3. Nhóm chọn vùng và cắt tách",items:[
+["Mask","Đánh dấu vùng được bảo vệ; thao tác sculpt chỉ tác động vùng không bị khóa theo chế độ mask.","Giữ nguyên mắt khi sửa má, khóa một bên để làm đối xứng, hoặc cô lập vùng cần chỉnh.","Chọn Mask → vẽ lên vùng cần bảo vệ → đảo mask nếu cần → chỉnh phần còn lại. Xóa mask sau khi xong."],
+["Hide","Ẩn các mặt/vùng được chọn để làm việc bên trong hoặc tách vùng nhìn thấy.","Ẩn phần che khuất, xem cấu trúc bên trong hoặc chuẩn bị thao tác trên một vùng.","Chọn kiểu Lasso/Rect/Polygon → khoanh vùng → Hide; dùng Unhide/Show all để hiện lại."],
+["Face Group","Gán nhóm mặt có màu/nhóm riêng để quản lý vùng lưới.","Phân vùng đầu, thân, mắt, quần áo hoặc vùng cần chọn nhanh.","Chọn chế độ vẽ/đổ nhóm → tô vùng mặt → bật hiển thị Face Group để kiểm tra."],
+["Trim","Cắt bỏ một phần lưới theo vùng chọn và xử lý mặt cắt.","Cắt đáy tượng phẳng, bỏ phần thừa hoặc tạo mặt cắt gọn.","Chọn Trim → chọn Lasso/Rect/Line → khoanh vùng bỏ → xem tùy chọn Hole filling trước khi xác nhận."],
+["Split","Tách vùng được chọn và/hoặc vùng còn lại thành đối tượng riêng.","Tách phụ kiện, phần áo, tai hoặc phần cần in riêng.","Dùng Mask/Selection → mở thao tác Split phù hợp → kiểm tra các phần mới trong danh sách đối tượng."],
+["Project","Chiếu hình/đường vẽ lên bề mặt theo góc nhìn để tạo hoặc chuyển hình dạng tùy chế độ.","Chuyển nét tham chiếu thành đường/chi tiết trên mô hình.","Chọn Curve/Path → vẽ từ góc nhìn thích hợp → xem trước và xác nhận; kiểm tra cả mặt khuất."],
+["Select","Chọn đối tượng trong cảnh bằng Lasso, Rect hoặc Ellipse.","Chọn nhanh đối tượng để di chuyển, ẩn, xóa hoặc chỉnh riêng.","Chọn Select → chọn kiểu vùng → khoanh đối tượng → dùng Unselect để bỏ chọn."]
+]},
+{group:"4. Nhóm tạo hình và thêm khối",items:[
+["Tube","Tạo ống theo đường cong vẽ hoặc các điểm điều khiển; có thể chỉnh bán kính, đầu bịt và độ dày.","Tạo đuôi, bờm, sừng, dây, ngón tay thô, viền trang trí hoặc chân tay dạng ống.","Chọn Tube → vẽ Curve hoặc đặt Path → chỉnh Radius/Cap/Hole → Validate khi đã hài lòng để chuyển thành lưới có thể sculpt."],
+["Lathe","Tạo vật thể xoay quanh trục từ đường biên dạng.","Tạo đế tượng, bình, cột, chân đế, vật thể đối xứng tròn.","Vẽ profile và trục → chỉnh độ chia X/Y, Closed/Cap → Validate để chuyển thành hình học thường."],
+["Insert","Đặt một khối hoặc bản sao đối tượng lên bề mặt đối tượng khác.","Thêm mắt cầu, sừng, móng, phụ kiện hoặc các khối lặp.","Chọn primitive/đối tượng → kéo trên bề mặt để đặt → chỉnh vị trí/kích thước; kiểm tra giao nhau giữa các khối."],
+["Primitive","Thêm hình cơ bản như Sphere, Box, Cylinder, Torus… để dựng khối ban đầu.","Dựng đầu, thân, khớp, mắt, đế và các bộ phận theo khối lớn.","Add → chọn primitive → chỉnh kích thước → dùng Gizmo đặt vị trí; chỉ Validate khi cần sculpt trực tiếp."]
+]},
+{group:"5. Nhóm biến đổi và bố trí",items:[
+["Gizmo","Điều khiển di chuyển, xoay, co giãn theo trục X/Y/Z hoặc tự do; có tùy chọn pivot và snap.","Đặt đúng vị trí các bộ phận, cân đối hai bên, chỉnh tỷ lệ và bố trí mô hình.","Chọn đối tượng → Gizmo → kéo mũi tên để Move, vòng cung để Rotate, tay nắm để Scale. Chọn đúng Target: Object/Group/Vertex."],
+["Transform","Biến đổi đối tượng trực tiếp bằng thao tác kéo, xoay, co giãn nhanh.","Di chuyển/đặt khối trên bề mặt mà không cần thao tác Gizmo đầy đủ.","Chọn Move/Rotate/Scale trong Transform → kéo đối tượng; kiểm tra Snap nếu muốn bám bề mặt."],
+["Lattice","Tạo lồng điểm điều khiển bao quanh mô hình để uốn, xoắn hoặc đổi dáng tổng thể.","Chỉnh tư thế, độ cong thân, dáng đầu hoặc tỷ lệ toàn khối trước khi chốt hình.","Bật Lattice → chọn điểm/lưới → kéo các điểm điều khiển → Validate để áp dụng hoặc Reset để hủy."],
+["Arrange","Sắp xếp và căn chỉnh các đối tượng trong cảnh theo bố cục.","Căn các bộ phận, phụ kiện hoặc nhiều chi tiết trên đế.","Chọn các đối tượng → dùng tùy chọn căn/chia khoảng cách có sẵn → kiểm tra vị trí trước khi gộp."]
+]},
+{group:"6. Nhóm lặp và đối xứng",items:[
+["Symmetry","Phản chiếu thao tác điêu khắc qua mặt phẳng đối xứng.","Dựng hai bên mặt, chân, tai và các chi tiết đối xứng nhanh hơn.","Bật Symmetry ở trục phù hợp (thường X cho trái/phải) → kiểm tra đường đối xứng → tắt khi làm chi tiết bất đối xứng."],
+["Repeater","Tạo các bản lặp của đối tượng theo kiểu đối xứng, vòng tròn hoặc đường cong tùy repeater.","Tạo gai, vảy, cột trang trí, răng hoặc chi tiết lặp đều.","Thêm Repeater → chọn kiểu → chỉnh số lượng/khoảng cách/góc → kiểm tra bản gốc và bản lặp."]
+]},
+{group:"7. Nhóm kiểm tra và đo",items:[
+["Measure","Đo khoảng cách/kích thước trong cảnh theo công cụ đo.","Ước lượng chiều cao tượng, khoảng cách giữa bộ phận và kích thước tương đối.","Chọn Measure → chạm hai điểm cần đo → đọc kết quả; xác nhận đơn vị/scale trước khi xuất để in."],
+["View","Chế độ quan sát, không chủ ý thay đổi hình học.","Xoay kiểm tra mô hình, xem từ trước/ngang/sau và trình bày sạch màn hình.","Chọn View → dùng thao tác camera/góc nhìn; bật/tắt hiển thị mask, outline nếu cần."],
+["Topology / Remesh","Các thao tác tái tạo hoặc phân bố lại lưới như Voxel Remesh, Multiresolution và Dynamic Topology (tùy công cụ/phiên bản).","Hợp nhất khối, tăng/giảm mật độ lưới và chuẩn bị bề mặt để sculpt.","Lưu bản sao trước → chọn Remesh phù hợp → đặt độ phân giải → xem bề mặt và chi tiết bị ảnh hưởng. Remesh quá thấp sẽ làm mất chi tiết."],
+["Layers","Lưu các thay đổi điêu khắc theo lớp để có thể điều chỉnh cường độ hoặc tắt/bật từng lớp.","Tách các giai đoạn tạo cơ, nếp nhăn hoặc chi tiết để dễ sửa không phá nền.","Tạo layer trước khi sculpt một nhóm chi tiết → đặt tên → chỉnh cường độ hoặc bật/tắt để so sánh."]
+]}
+];
+const toolVietnamese={
+"Clay":"Đất nặn / Đắp khối", "Brush":"Cọ điêu khắc", "Layer":"Đắp theo lớp", "Inflate":"Làm phồng", "Smooth":"Làm mịn", "Flatten":"Làm phẳng", "Planar":"Tạo mặt phẳng", "Polish":"Đánh bóng", "Crease":"Tạo rãnh / Nếp gấp", "Pinch":"Gom điểm / Làm sắc cạnh", "Drag":"Kéo bề mặt", "Move":"Di chuyển / Nắn hình", "Elastic":"Kéo giãn mềm", "Nudge":"Đẩy nhẹ / Tinh chỉnh",
+"Paint":"Tô màu", "Smudge":"Miết / Hòa màu", "Stamp":"Đóng dấu / In hoa văn", "VDM":"Mẫu đắp-khắc hình học",
+"Mask":"Che / Khóa vùng", "Hide":"Ẩn vùng", "Face Group":"Nhóm mặt lưới", "Trim":"Cắt bỏ phần lưới", "Split":"Tách đối tượng", "Project":"Chiếu lên bề mặt", "Select":"Chọn vùng / Đối tượng",
+"Tube":"Tạo ống theo đường", "Lathe":"Tạo khối xoay tròn", "Insert":"Chèn / Thêm khối", "Primitive":"Hình khối cơ bản",
+"Gizmo":"Bộ điều khiển biến đổi", "Transform":"Biến đổi hình thể", "Lattice":"Lồng biến dạng", "Arrange":"Sắp xếp / Căn chỉnh",
+"Symmetry":"Đối xứng", "Repeater":"Tạo bản lặp", "Measure":"Đo kích thước", "View":"Góc nhìn / Quan sát", "Topology / Remesh":"Cấu trúc lưới / Tạo lại lưới", "Layers":"Các lớp chỉnh sửa"
+};
+const toolVisuals={
+ "Clay":"clay.webp", "Layer":"inflate.webp", "Inflate":"inflate.webp", "Move":"move.webp", "Drag":"move.webp", "Elastic":"move.webp", "Smooth":"rough-smooth.webp", "Polish":"rough-smooth.webp", "Crease":"crease.webp", "Mask":"mask.webp"
+};
+function renderTools(filter=""){
+ const root=document.getElementById("toolLibrary"); if(!root)return;
+ const q=filter.trim().toLowerCase();let out="";
+ toolGroups.forEach(g=>{const arr=g.items.filter(a=>!q||(g.group+" "+a.join(" ")).toLowerCase().includes(q));if(!arr.length)return;
+ out+=`<h2>${g.group}</h2>`+arr.map(a=>`<article class="toolcard"><h3>${a[0]}<span class="tool-vi">${toolVietnamese[a[0]]||"Nghĩa tiếng Việt"}</span></h3>${toolVisuals[a[0]]?`<div class="tool-example-wrap"><div class="tool-example-title">${a[0]} <span>— ${toolVietnamese[a[0]]||""}</span></div><img class="tool-example" loading="lazy" src="${toolVisuals[a[0]]}" alt="${a[0]} — ${toolVietnamese[a[0]]||""}; hình minh họa khái niệm"></div><div class="tool-example-note">Hình minh họa khái niệm – không phải ảnh chụp giao diện Nomad Sculpt.</div>`:""}<span class="tag">Công dụng</span><p>${a[1]}</p><span class="tag">Khi nào dùng</span><p>${a[2]}</p><span class="tag">Cách sử dụng cơ bản</span><p>${a[3]}</p></article>`).join("");
+ });
+ root.innerHTML=out||'<div class="card">Không tìm thấy công cụ phù hợp.</div>';
+}
+
+const lessons=[
+["Tuần 1","Bài 1 · Làm quen giao diện Nomad Sculpt","Nhận biết vùng làm việc, menu và cách lưu dự án."],
+["Tuần 1","Bài 2 · Điều khiển bút và góc nhìn","Xoay, phóng to, thu nhỏ và di chuyển góc nhìn."],
+["Tuần 1","Bài 3 · Clay và Move","Thêm khối và kéo chỉnh hình cơ bản."],
+["Tuần 1","Bài 4 · Smooth và Mask","Làm mịn và cô lập vùng cần chỉnh."],
+["Tuần 2","Bài 5 · Voxel Remesh và quản lý khối","Hiểu cách hợp nhất các khối và cập nhật lưới."],
+["Tuần 2","Bài 6 · Dựng đầu ngựa","Tạo khối đầu, mõm và cổ sơ bộ."],
+["Tuần 3","Bài 7 · Dựng thân và bốn chân ngựa","Tạo dáng đứng cân đối."],
+["Tuần 3","Bài 8 · Hoàn thiện tượng ngựa","Thêm bờm, đuôi, móng và kiểm tra tư thế."],
+["Tuần 4","Bài 9 · Nặn đầu người","Tạo hộp sọ, hàm và tỷ lệ khuôn mặt."],
+["Tuần 5","Bài 10 · Tượng người bán thân","Tạo đầu, cổ, vai và thân trên."],
+["Tuần 6","Bài 11 · Nhân vật toàn thân","Tạo thân, tay, chân và trang phục cơ bản."],
+["Tuần 7","Bài 12 · Blender: kiểm tra và sửa lưới","Kiểm tra mặt hở, pháp tuyến, độ dày và kích thước."],
+["Tuần 7","Bài 13 · Xuất STL","Xuất đúng đơn vị và kiểm tra lại file."],
+["Tuần 8","Bài 14 · Cura: chuẩn bị bản in thử","Chọn máy in/vật liệu, hướng đặt, support và G-code."]
+];
+const products=[
+["Tượng ngựa","Đủ đầu, cổ, thân, bốn chân; dáng đứng ổn định; lưu file dự án."],
+["Đầu người","Tỷ lệ cơ bản; mắt, mũi, miệng, tai; lưu file dự án."],
+["Tượng bán thân","Đầu, cổ, vai và thân trên được tạo hình hoàn chỉnh."],
+["Nhân vật toàn thân","Có tay, chân, trang phục và tư thế rõ ràng."],
+["File STL đầu tiên","Lưới kín, không lỗi nghiêm trọng; kích thước theo mm."],
+["Bản in thử","Đã slicing, xem trước lớp in và ghi lại kết quả."]
+];
+let data={done:[],entries:[],productDone:[]};
+try{data={...data,...JSON.parse(localStorage.getItem("sculpt3d-data")||"{}")}}catch(e){}
+const save=()=>localStorage.setItem("sculpt3d-data",JSON.stringify(data));
+function render(){
+let html="";let last="";
+lessons.forEach((l,i)=>{if(l[0]!==last){if(last)html+="</div>";last=l[0];html+=`<div class="card week"><div class="weekhead"><strong>${last}</strong><span class="hint">${lessons.filter(x=>x[0]===last).length} bài</span></div>`}
+html+=`<div class="lesson ${data.done.includes(i)?"done":""}"><input type="checkbox" data-i="${i}" ${data.done.includes(i)?"checked":""}><label>${l[1]}<small>${l[2]}</small></label></div>`});
+html+="</div>";document.getElementById("curriculum").innerHTML=html;
+document.querySelectorAll("[data-i]").forEach(x=>x.onchange=()=>{let i=+x.dataset.i;data.done=x.checked?[...new Set([...data.done,i])]:data.done.filter(v=>v!==i);save();render()});
+let n=data.done.length,p=Math.round(n/lessons.length*100);document.getElementById("count").textContent=n+"/14";document.getElementById("percent").textContent=p+"%";document.getElementById("bar").style.width=p+"%";
+document.getElementById("milestones").innerHTML=products.map((m,i)=>`<div class="milestone"><label><input type="checkbox" data-p="${i}" ${data.productDone.includes(i)?"checked":""}> <strong>${m[0]}</strong></label><span class="hint">${m[1]}</span></div>`).join("");
+document.querySelectorAll("[data-p]").forEach(x=>x.onchange=()=>{let i=+x.dataset.p;data.productDone=x.checked?[...new Set([...data.productDone,i])]:data.productDone.filter(v=>v!==i);save();render()});
+document.getElementById("entries").innerHTML=data.entries.slice().reverse().map(e=>`<div class="card" style="margin-top:10px"><strong>${esc(e.date)} · ${esc(e.topic)}</strong><p>${esc(e.achieved)}</p><p class="hint">${esc(e.problem)}</p><button class="secondary" data-del="${e.id}">Xóa ghi chú</button></div>`).join("");
+document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{data.entries=data.entries.filter(e=>e.id!==b.dataset.del);save();render()});
+}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));["home","tools","products","diary","backup"].forEach(id=>document.getElementById(id).hidden=id!==b.dataset.tab)});
+document.getElementById("saveDiary").onclick=()=>{let e={id:String(Date.now()),date:date.value||new Date().toISOString().slice(0,10),topic:topic.value,achieved:achieved.value,problem:problem.value};if(!e.topic&&!e.achieved&&!e.problem)return;data.entries.push(e);save();topic.value=achieved.value=problem.value="";render()};
+document.getElementById("date").value=new Date().toISOString().slice(0,10);
+document.getElementById("export").onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="so-tien-do-hoc-3d.json";a.click();URL.revokeObjectURL(a.href)};
+document.getElementById("importBtn").onclick=()=>document.getElementById("importFile").click();
+document.getElementById("importFile").onchange=async e=>{try{let d=JSON.parse(await e.target.files[0].text());if(!Array.isArray(d.done)||!Array.isArray(d.entries))throw 0;data={...data,...d};save();render();alert("Đã nhập dữ liệu.")}catch(_){alert("File sao lưu không hợp lệ.")}};
+renderTools();document.getElementById("toolSearch").addEventListener("input",e=>renderTools(e.target.value));
+render();
+</script></body></html>
+<script>if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
