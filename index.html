@@ -4,12 +4,13 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#151923"><meta name="description" content="Sổ học điêu khắc 3D và in 3D">
 <link rel="manifest" href="manifest.webmanifest">
-<title>Học 3D – Lộ trình 1.9</title>
+<title>Học 3D – Lộ trình 1.10</title>
 <style>
 :root{--bg:#10141d;--panel:#1b2230;--panel2:#222c3c;--text:#f4f6fb;--muted:#aab4c5;--gold:#e4b84c;--green:#5ed3a0;--line:#354154}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#111827,#0d1118 65%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
-header{padding:24px 18px 18px;background:#151923;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}
-h1{font-size:22px;margin:0 0 5px}header p{margin:0;color:var(--muted);font-size:13px}
+header{padding:10px 14px;background:#151923;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}
+.header-row{display:flex;align-items:center;gap:14px;max-width:1200px;margin:auto;min-width:0}.brand{flex:0 0 auto;min-width:150px}h1{font-size:19px;margin:0 0 3px;white-space:nowrap}header p{margin:0;color:var(--muted);font-size:11px;white-space:nowrap}
+header .tabs{flex:1;min-width:0;padding:2px 0;gap:6px;scrollbar-width:thin}.tab{font-size:12px;padding:8px 10px;border-radius:10px}
 main{max-width:760px;margin:auto;padding:16px; padding-bottom:90px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:15px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px}
 .stat b{font-size:22px;display:block;color:var(--gold)}.stat span{font-size:12px;color:var(--muted)}
@@ -27,7 +28,8 @@ button{cursor:pointer}.primary{background:var(--gold);border:0;border-radius:11p
 .tool-example-note{font-size:11px;color:var(--muted);margin:-5px 0 10px}
 .toolcard p{margin:5px 0;line-height:1.45}
 .toolcard b{color:#dce4f2}.tag{display:inline-block;background:#30394a;color:#e8d39a;border-radius:20px;padding:3px 8px;font-size:11px;margin:2px 3px 5px 0}
-.searchbox{position:sticky;top:105px;z-index:2;background:var(--bg);padding:7px 0}.tool-picker{width:100%;background:#111722;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:13px;font:inherit}.setup-grid{display:grid;gap:12px}.setup-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}.setup-card h3{margin:0 0 8px;color:var(--gold);font-size:16px}.setup-card p,.setup-card li{line-height:1.5}.setup-card ul,.setup-card ol{padding-left:21px}.setup-card li{margin:6px 0}.toolcard.target-tool{outline:2px solid var(--gold);box-shadow:0 0 0 4px #e4b84c22}
+.searchbox{position:sticky;top:105px;z-index:2;background:var(--bg);padding:7px 0}.tool-picker{width:100%;background:#111722;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:13px;font:inherit}.setup-grid{display:grid;gap:12px}.course-group{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:10px 0;overflow:hidden}.course-group summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px;cursor:pointer;color:var(--gold);font-weight:700}.course-group summary::-webkit-details-marker{display:none}.course-group summary:after{content:"＋";color:var(--gold);font-size:18px;margin-left:5px}.course-group[open]>summary:after{content:"−"}.course-group summary small{color:var(--muted);font-weight:500;white-space:nowrap}.course-group .setup-grid{padding:0 12px 12px}.course-lessons{padding:0 14px 10px}.course-lessons .lesson:first-child{border-top:1px solid var(--line)}
+@media(max-width:700px){.header-row{align-items:center;flex-direction:row;gap:8px}.brand{flex:0 0 142px;min-width:142px}.header-row .tabs{flex:1;width:auto;min-width:0}.tab{padding:7px 8px;font-size:10px}h1{font-size:15px}header p{font-size:9px}}.setup-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}.setup-card h3{margin:0 0 8px;color:var(--gold);font-size:16px}.setup-card p,.setup-card li{line-height:1.5}.setup-card ul,.setup-card ol{padding-left:21px}.setup-card li{margin:6px 0}.toolcard.target-tool{outline:2px solid var(--gold);box-shadow:0 0 0 4px #e4b84c22}
 .milestone{padding:12px 0;border-top:1px solid var(--line)}.milestone strong{display:block;margin-bottom:4px}
 footer{text-align:center;color:var(--muted);font-size:11px;padding:22px}
 .update-backdrop{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:22px;z-index:99}
@@ -35,19 +37,22 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:22px}
 .update-dialog h2{margin:0 0 9px;color:var(--gold);font-size:20px}.update-dialog p{color:var(--muted);line-height:1.5}.update-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.update-status{font-size:12px;color:var(--muted);min-height:18px}
 </style></head>
 <body>
-<header><h1>🗿 Học điêu khắc 3D</h1><p>Sổ học tập • Nomad Sculpt · Blender · Cura</p></header>
+<header><div class="header-row"><div class="brand"><h1>🗿 Học điêu khắc 3D</h1><p>Sổ học tập • Nomad Sculpt · Blender · Cura</p></div>
+<nav class="tabs" aria-label="Điều hướng"><button class="tab active" data-tab="setup">Lộ trình</button><button class="tab" data-tab="tools">Công cụ</button><button class="tab" data-tab="home">Tiến độ</button><button class="tab" data-tab="products">Sản phẩm</button><button class="tab" data-tab="diary">Nhật ký</button><button class="tab" data-tab="backup">Sao lưu</button></nav></div></header>
 <div class="update-backdrop" id="updateBackdrop" role="dialog" aria-modal="true" aria-labelledby="updateTitle">
  <div class="update-dialog"><h2 id="updateTitle">Có phiên bản mới!</h2><p id="updateMessage">Đã có bản cập nhật cho Sổ học tập 3D.</p><div class="update-status" id="updateStatus"></div><div class="update-actions"><button class="primary" id="updateNow">Cập nhật ngay</button><button class="secondary" id="updateLater">Để sau</button></div></div>
 </div>
 <main>
 <section id="setup">
-<h2>1. Khởi động & Thiết lập</h2>
+<h2>Lộ trình học</h2>
 <p class="hint">Chuẩn bị thiết bị, Nomad Sculpt và nơi lưu dự án trước khi bắt đầu nặn. Blender và Cura có thể cài sau khi cần xử lý file và in thử.</p>
-<div class="setup-grid">
+<details class="course-group"><summary><span>Bước chuẩn bị 1 · Làm quen thiết bị và Nomad Sculpt</span><small>2 nội dung</small></summary><div class="setup-grid">
 <div class="setup-card"><h3>1. Xiaomi Pad 5 Pro – máy nặn chính</h3><ul><li>Cài <b>Nomad Sculpt</b> từ cửa hàng ứng dụng chính thức.</li><li>Dùng bút cảm ứng; nếu bút hỗ trợ lực nhấn, kiểm tra độ nhạy trong ứng dụng.</li><li>Dành đủ dung lượng trống; đóng ứng dụng nặng khi nặn mô hình lớn.</li><li>Tạo thư mục dự án: <b>3D_Sculpt / Projects / Horse</b>, <b>Human</b>, <b>Practice</b>.</li></ul><p class="hint">Chưa cần mua thêm phụ kiện. Trước tiên hãy làm quen bút, camera và thao tác lưu.</p></div>
-<div class="setup-card"><h3>2. Nomad Sculpt – tạo dự án đầu tiên</h3><ol><li>Mở Nomad → tạo Scene/Project mới và thêm một Sphere để luyện tập.</li><li>Lưu dự án với tên dễ nhớ, ví dụ <b>Practice_01</b>.</li><li>Giữ bản gốc trước khi thử Voxel Remesh, Decimate hoặc thao tác thay đổi lưới mạnh.</li><li>Đặt tên đối tượng rõ ràng: Head, Neck, Body, Legs.</li><li>Kết thúc mỗi buổi: Save project và tạo bản sao định kỳ.</li></ol></div>
+<div class="setup-card"><h3>2. Nomad Sculpt – tạo dự án đầu tiên</h3><ol><li>Mở Nomad → tạo Scene/Project mới và thêm một Sphere để luyện tập.</li><li>Lưu dự án với tên dễ nhớ, ví dụ <b>Practice_01</b>.</li><li>Giữ bản gốc trước khi thử Voxel Remesh, Decimate hoặc thao tác thay đổi lưới mạnh.</li><li>Đặt tên đối tượng rõ ràng: Head, Neck, Body, Legs.</li><li>Kết thúc mỗi buổi: Save project và tạo bản sao định kỳ.</li></ol></div></div></details>
+<details class="course-group"><summary><span>Bước chuẩn bị 2 · Phần mềm và bộ công cụ</span><small>2 nội dung</small></summary><div class="setup-grid">
 <div class="setup-card"><h3>3. Chuẩn bị bộ công cụ</h3><ol><li>Học Primitive và Gizmo để tạo, di chuyển, xoay và đổi kích thước khối.</li><li>Học Clay, Move, Smooth và Mask để nặn và chỉnh bề mặt.</li><li>Chỉ học Crease, Flatten, Tube và các công cụ nâng cao khi đã dựng được khối lớn.</li></ol><p class="hint">Không cần học tất cả cùng lúc. Chuyển sang mục Công cụ để tra cứu khi cần.</p></div>
-<div class="setup-card"><h3>4. Windows – Blender và Cura</h3><ul><li>Cài Blender từ <b>blender.org</b> để kiểm tra STL, kích thước và lưới.</li><li>Cài Ultimaker Cura từ <b>ultimaker.com/software/ultimaker-cura</b> khi chuẩn bị in.</li><li>Chưa có máy in thì chưa cần cấu hình máy hoặc xuất G-code.</li></ul></div>
+<div class="setup-card"><h3>4. Windows – Blender và Cura</h3><ul><li>Cài Blender từ <b>blender.org</b> để kiểm tra STL, kích thước và lưới.</li><li>Cài Ultimaker Cura từ <b>ultimaker.com/software/ultimaker-cura</b> khi chuẩn bị in.</li><li>Chưa có máy in thì chưa cần cấu hình máy hoặc xuất G-code.</li></ul></div></div></details>
+<details class="course-group"><summary><span>Bước chuẩn bị 3 · Ảnh tham chiếu và sao lưu</span><small>2 nội dung</small></summary><div class="setup-grid">
 <div class="setup-card"><h3>5. Ảnh tham chiếu – Đưa ảnh mẫu vào để điêu khắc theo</h3>
 <p>Nomad Sculpt có mục <b>Background → Reference Image</b> để đặt ảnh mẫu phía sau hoặc phủ lên khung nhìn. Đây là cách dễ nhất để bắt đầu trên Xiaomi Pad 5 Pro.</p>
 <ol>
@@ -63,32 +68,25 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:22px}
 <p><b>Bài tập đầu tiên:</b> nhập một ảnh ngựa nhìn ngang, giảm Opacity, lưu góc nhìn Side, rồi dựng ba khối lớn: đầu, thân và cổ. So sánh silhouette trước khi thêm chi tiết.</p>
 <p class="hint">Nguồn tham khảo: <a href="https://nomadsculpt.com/manual/background" target="_blank" rel="noopener">Nomad Sculpt Manual – Background / Reference Image</a>.</p>
 </div>
-<div class="setup-card"><h3>6. Sao lưu và an toàn dự án</h3><ul><li>Cuối buổi học: lưu project; mỗi tuần chép một bản sang máy tính hoặc ổ lưu trữ khác.</li><li>Trước khi cập nhật Web App hoặc đổi thiết bị, vào mục <b>Sao lưu → Xuất dữ liệu</b>.</li><li>Không xóa dữ liệu Chrome/app nếu muốn giữ tiến độ học.</li><li>Không ghi đè file gốc khi thử công cụ chỉnh lưới; hãy tạo bản sao.</li></ul></div>
-</div></section>
+<div class="setup-card"><h3>6. Sao lưu và an toàn dự án</h3><ul><li>Cuối buổi học: lưu project; mỗi tuần chép một bản sang máy tính hoặc ổ lưu trữ khác.</li><li>Trước khi cập nhật Web App hoặc đổi thiết bị, vào mục <b>Sao lưu → Xuất dữ liệu</b>.</li><li>Không xóa dữ liệu Chrome/app nếu muốn giữ tiến độ học.</li><li>Không ghi đè file gốc khi thử công cụ chỉnh lưới; hãy tạo bản sao.</li></ul></div></div></details>
+<h2>Các bài thực hành</h2><p class="hint">Chọn tên bài để mở danh sách bài học bên trong. Mỗi nhóm được gom gọn để bạn không phải cuộn qua quá nhiều nội dung.</p><div id="courseList"></div>
+</section>
 <section id="tools" hidden>
 <h2>2. Làm chủ công cụ Nomad Sculpt</h2>
 <p class="hint">Tra cứu tên công cụ Anh–Việt, xem hình minh họa, công dụng và cách thao tác. Nên học công cụ theo nhu cầu của bài thực hành, không cần học thuộc tất cả.</p>
 <div class="searchbox"><label for="toolPicker" class="hint">Chọn công cụ để đi thẳng đến hướng dẫn</label><select id="toolPicker" class="tool-picker"><option value="">▼ Chọn công cụ (English — Tiếng Việt)</option></select></div>
 <div id="toolLibrary"></div>
-<h2>Thực hành làm quen công cụ</h2><p class="hint">Đánh dấu từng bài sau khi tự thao tác được trong Nomad Sculpt.</p><div id="toolLessons"></div>
+
 </section>
-<section id="basic" hidden><h2>3. Dựng hình khối cơ bản</h2><p class="hint">Tập trung vào tỷ lệ lớn, silhouette và cách ghép các khối đơn giản trước khi đi vào chi tiết. Mục tiêu đầu tiên là dựng được tượng ngựa rõ dáng.</p><div id="basicLessons"></div></section>
-<section id="advanced" hidden><h2>4. Tạo hình nâng cao & Hoàn thiện sản phẩm</h2><p class="hint">Từ đầu người, bán thân và nhân vật toàn thân đến kiểm tra lưới, xuất STL và chuẩn bị bản in thử.</p><div id="advancedLessons"></div></section>
 <section id="home" hidden><h2>5. Theo dõi tiến độ & Hoàn thành bài học</h2>
 <div class="stats"><div class="stat"><b id="count">0/14</b><span>Bài hoàn thành</span></div><div class="stat"><b id="percent">0%</b><span>Tiến độ</span></div><div class="stat"><b>8 tuần</b><span>Lộ trình</span></div></div>
 <div class="progress"><div class="bar" id="bar"></div></div><div class="hint">Đánh dấu bài đã hoàn thành tại từng giai đoạn. Tiến độ được lưu trên thiết bị này.</div>
 <div id="curriculum"></div></section>
 <section id="products" hidden><h2>Mốc sản phẩm</h2><div id="milestones" class="card"></div></section>
-<section id="tools" hidden>
-<h2>Thư viện công cụ Nomad Sculpt</h2>
-<p class="hint">Tra cứu theo nhóm. Tên công cụ giữ theo giao diện tiếng Anh; phần mô tả giải thích bằng tiếng Việt. Một số vị trí/nút có thể khác nhẹ tùy phiên bản.</p>
-<div class="searchbox"><label for="toolPicker" class="hint">Chọn công cụ để đi thẳng đến hướng dẫn</label><select id="toolPicker" class="tool-picker"><option value="">▼ Chọn công cụ (English — Tiếng Việt)</option></select></div>
-<div id="toolLibrary"></div>
-<h2>Thực hành làm quen công cụ</h2><p class="hint">Đánh dấu từng bài sau khi tự thao tác được trong Nomad Sculpt.</p><div id="toolLessons"></div>
-</section>
+
 <section id="diary" hidden><h2>Nhật ký thực hành</h2><div class="card"><label>Ngày học</label><input type="date" id="date"><label>Bài đang học</label><input type="text" id="topic" placeholder="Ví dụ: Bài 1 – Làm quen giao diện"><label>Đã làm được</label><textarea id="achieved" rows="3" placeholder="Ghi lại thao tác đã thực hiện..."></textarea><label>Vướng mắc / câu hỏi</label><textarea id="problem" rows="3" placeholder="Ghi điều chưa hiểu để hỏi khi gửi ảnh..."></textarea><button class="primary" id="saveDiary">Lưu nhật ký</button></div><div id="entries"></div></section>
 <section id="backup" hidden><h2>Dữ liệu & cài đặt</h2><div class="card"><p>Xuất bản sao để chuyển sang thiết bị khác hoặc lưu dự phòng.</p><div class="row"><button class="primary" id="export">Xuất dữ liệu</button><button class="secondary" id="importBtn">Nhập dữ liệu</button><input type="file" id="importFile" accept="application/json" hidden></div><hr style="border-color:var(--line);margin:16px 0"><p class="hint">Nếu xóa dữ liệu trình duyệt hoặc đổi máy, hãy xuất bản sao trước. Bản web app cần được đặt trên hosting HTTPS để cài như ứng dụng.</p></div></section>
-<nav class="tabs" aria-label="Điều hướng"><button class="tab active" data-tab="setup">1. Thiết lập</button><button class="tab" data-tab="tools">2. Công cụ</button><button class="tab" data-tab="basic">3. Dựng khối cơ bản</button><button class="tab" data-tab="advanced">4. Nâng cao</button><button class="tab" data-tab="home">5. Tiến độ</button><button class="tab" data-tab="products">Sản phẩm</button><button class="tab" data-tab="diary">Nhật ký</button><button class="tab" data-tab="backup">Sao lưu</button></nav>
+
 <footer>Học chậm mà chắc • Hoàn thành mô hình thật rồi mới chuyển bài</footer>
 </main>
 <script>
@@ -236,8 +234,18 @@ let data={done:[],entries:[],productDone:[]};
 try{data={...data,...JSON.parse(localStorage.getItem("sculpt3d-data")||"{}")}}catch(e){}
 const save=()=>localStorage.setItem("sculpt3d-data",JSON.stringify(data));
 function render(){
-const groups=[{id:"toolLessons",indices:[0,1,2,3,4]},{id:"basicLessons",indices:[5,6,7]},{id:"advancedLessons",indices:[8,9,10,11,12,13]}];
-groups.forEach(g=>{let html="",last="";g.indices.forEach(i=>{const l=lessons[i];if(l[0]!==last){if(last)html+="</div>";last=l[0];html+=`<div class="card week"><div class="weekhead"><strong>${last}</strong><span class="hint">${lessons.filter(x=>x[0]===last).length} bài</span></div>`}html+=`<div class="lesson ${data.done.includes(i)?"done":""}"><input type="checkbox" data-i="${i}" ${data.done.includes(i)?"checked":""}><label>${l[1]}<small>${l[2]}</small></label></div>`});if(last)html+="</div>";document.getElementById(g.id).innerHTML=html});
+const courseGroups=[
+ {title:"Bài 1 · Làm quen với Nomad Sculpt",indices:[0,1]},
+ {title:"Bài 2 · Làm quen công cụ cơ bản",indices:[2,3]},
+ {title:"Bài 3 · Quản lý khối và dựng hình ngựa",indices:[4,5,6]},
+ {title:"Bài 4 · Hoàn thiện tượng ngựa",indices:[7]},
+ {title:"Bài 5 · Nặn đầu người và tượng bán thân",indices:[8,9]},
+ {title:"Bài 6 · Dựng nhân vật toàn thân",indices:[10]},
+ {title:"Bài 7 · Blender và xuất file STL",indices:[11,12]},
+ {title:"Bài 8 · Cura và chuẩn bị in 3D",indices:[13]}
+];
+const courseRoot=document.getElementById("courseList");
+courseRoot.innerHTML=courseGroups.map((g,gi)=>`<details class="course-group"><summary><span>${g.title}</span><small>${g.indices.length} bài</small></summary><div class="course-lessons">${g.indices.map(i=>{const l=lessons[i];return `<div class="lesson ${data.done.includes(i)?"done":""}"><input type="checkbox" data-i="${i}" ${data.done.includes(i)?"checked":""}><label>${l[1]}<small>${l[2]}</small></label></div>`}).join("")}</div></details>`).join("");
 document.querySelectorAll("[data-i]").forEach(x=>x.onchange=()=>{let i=+x.dataset.i;data.done=x.checked?[...new Set([...data.done,i])]:data.done.filter(v=>v!==i);save();render()});
 let n=data.done.length,p=Math.round(n/lessons.length*100);document.getElementById("count").textContent=n+"/14";document.getElementById("percent").textContent=p+"%";document.getElementById("bar").style.width=p+"%";
 document.getElementById("curriculum").innerHTML=lessons.map((l,i)=>`<div class="lesson ${data.done.includes(i)?"done":""}"><span>${data.done.includes(i)?"✓":"○"}</span><label>${l[1]}<small>${l[0]} · ${l[2]}</small></label></div>`).join("");
@@ -247,7 +255,7 @@ document.getElementById("entries").innerHTML=data.entries.slice().reverse().map(
 document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{data.entries=data.entries.filter(e=>e.id!==b.dataset.del);save();render()});
 }
 function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));["setup","tools","basic","advanced","home","products","diary","backup"].forEach(id=>document.getElementById(id).hidden=id!==b.dataset.tab)});
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));["setup","tools","home","products","diary","backup"].forEach(id=>document.getElementById(id).hidden=id!==b.dataset.tab)});
 document.getElementById("saveDiary").onclick=()=>{let e={id:String(Date.now()),date:date.value||new Date().toISOString().slice(0,10),topic:topic.value,achieved:achieved.value,problem:problem.value};if(!e.topic&&!e.achieved&&!e.problem)return;data.entries.push(e);save();topic.value=achieved.value=problem.value="";render()};
 document.getElementById("date").value=new Date().toISOString().slice(0,10);
 document.getElementById("export").onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="so-tien-do-hoc-3d.json";a.click();URL.revokeObjectURL(a.href)};
@@ -257,7 +265,7 @@ renderTools();buildToolPicker();document.getElementById("toolPicker").addEventLi
 render();
 
 // Kiểm tra phiên bản mới trên GitHub Pages; không cần GitHub API key.
-const APP_VERSION='1.9.0';
+const APP_VERSION='1.10.0';
 let updateRegistration=null;
 async function checkForAppUpdate(){
   try{

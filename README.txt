@@ -1,6 +1,6 @@
-HOC DIEU KHAC 3D – WEB APP 1.9
+HOC DIEU KHAC 3D – WEB APP 1.10
 
-Cap nhat 1.9:
+Cap nhat 1.10:
 - Them bai huong dan dua anh tham chieu vao Nomad Sculpt.
 - Huong dan Import, Reference Image, Transform, Opacity, Overlay va luu Camera View.
 - Them bai tap dung silhouette tu anh ngua nhin ngang.
