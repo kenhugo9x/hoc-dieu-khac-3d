@@ -18,3 +18,5 @@ LƯU Ý:
 BẢN 1.1: Thêm mục Công cụ Nomad Sculpt: thư viện tra cứu theo nhóm, mô tả công dụng, khi nào dùng, cách sử dụng cơ bản và tìm kiếm.
 
 BẢN 1.2: Thêm 6 hình minh họa khái niệm cho Clay, Inflate/Layer, Move/Drag, Smooth, Crease và Mask. Hình minh họa không phải ảnh chụp giao diện ứng dụng; cần giữ các tệp .webp cùng thư mục khi triển khai. Service worker cập nhật cache lên v3.
+
+Ban 1.5: Bo sung hinh minh hoa rieng cho toan bo thu vien 39 cong cu. Hinh la minh hoa khai niem, khong phai anh chup giao dien Nomad Sculpt.
