@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#151923"><meta name="description" content="Sổ học điêu khắc 3D và in 3D">
 <link rel="manifest" href="manifest.webmanifest">
-<title>Học 3D – Lộ trình 1.10</title>
+<title>Học 3D – Lộ trình 1.11</title>
 <style>
 :root{--bg:#10141d;--panel:#1b2230;--panel2:#222c3c;--text:#f4f6fb;--muted:#aab4c5;--gold:#e4b84c;--green:#5ed3a0;--line:#354154}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#111827,#0d1118 65%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
@@ -18,6 +18,18 @@ main{max-width:760px;margin:auto;padding:16px; padding-bottom:90px}
 h2{font-size:17px;margin:20px 2px 10px}.week{margin-bottom:12px}.weekhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}.weekhead strong{color:var(--gold)}
 .lesson{display:flex;gap:11px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}.lesson input{width:21px;height:21px;accent-color:#54c995;flex-shrink:0;margin-top:2px}.lesson label{flex:1;line-height:1.35}.lesson small{display:block;color:var(--muted);margin-top:4px;font-size:12px}.lesson.done label{text-decoration:line-through;color:#8e9aaa}
 .tabs{display:flex;gap:8px;overflow:auto;padding:4px 0 12px}.tab{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:20px;padding:9px 13px;white-space:nowrap}.tab.active{background:var(--gold);color:#171717;border-color:var(--gold);font-weight:700}
+.header-row{position:relative}
+.tool-nav-toggle{display:inline-flex;align-items:center;gap:7px}
+.nav-chevron{font-size:15px;line-height:1;transition:transform .18s}
+.tool-nav-toggle[aria-expanded="true"] .nav-chevron{transform:rotate(180deg)}
+.tool-nav-menu{position:absolute;right:0;top:calc(100% - 2px);z-index:20;width:min(360px,94vw);max-height:min(68vh,560px);overflow:auto;padding:10px;background:#171e2a;border:1px solid var(--gold);border-radius:14px;box-shadow:0 12px 32px #0009}
+.tool-nav-menu[hidden]{display:none}
+.tool-menu-heading{font-size:12px;color:var(--muted);padding:5px 8px 9px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.tool-menu-group{padding:5px 0}
+.tool-menu-group strong{display:block;color:var(--gold);font-size:12px;padding:7px 8px}
+.tool-menu-item{display:block;width:100%;text-align:left;background:transparent;border:0;border-radius:8px;color:var(--text);padding:9px 10px;font:inherit;font-size:13px}
+.tool-menu-item:active,.tool-menu-item:hover{background:#2a3547}
+
 textarea,input[type=text],input[type=date]{width:100%;background:#111722;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px;font:inherit;margin:5px 0 10px}
 button{cursor:pointer}.primary{background:var(--gold);border:0;border-radius:11px;padding:11px 15px;font-weight:700;color:#171717}.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:11px;padding:10px 13px}
 .row{display:flex;gap:8px;flex-wrap:wrap}.hint{color:var(--muted);font-size:12px;line-height:1.5}.toolcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px;margin:10px 0}
@@ -38,7 +50,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:22px}
 </style></head>
 <body>
 <header><div class="header-row"><div class="brand"><h1>🗿 Học điêu khắc 3D</h1><p>Sổ học tập • Nomad Sculpt · Blender · Cura</p></div>
-<nav class="tabs" aria-label="Điều hướng"><button class="tab active" data-tab="setup">Lộ trình</button><button class="tab" data-tab="tools">Công cụ</button><button class="tab" data-tab="home">Tiến độ</button><button class="tab" data-tab="products">Sản phẩm</button><button class="tab" data-tab="diary">Nhật ký</button><button class="tab" data-tab="backup">Sao lưu</button></nav></div></header>
+<nav class="tabs" aria-label="Điều hướng"><button class="tab active" data-tab="setup">Lộ trình</button><button class="tab tool-nav-toggle" id="toolNavToggle" data-tab="tools" aria-expanded="false" aria-controls="toolNavMenu">Công cụ <span class="nav-chevron" aria-hidden="true">▾</span></button><button class="tab" data-tab="home">Tiến độ</button><button class="tab" data-tab="products">Sản phẩm</button><button class="tab" data-tab="diary">Nhật ký</button><button class="tab" data-tab="backup">Sao lưu</button></nav><div class="tool-nav-menu" id="toolNavMenu" hidden role="menu" aria-label="Chọn công cụ"><div class="tool-menu-heading">Chọn công cụ · English — Tiếng Việt</div><div id="toolMenuItems"></div></div></div></header>
 <div class="update-backdrop" id="updateBackdrop" role="dialog" aria-modal="true" aria-labelledby="updateTitle">
  <div class="update-dialog"><h2 id="updateTitle">Có phiên bản mới!</h2><p id="updateMessage">Đã có bản cập nhật cho Sổ học tập 3D.</p><div class="update-status" id="updateStatus"></div><div class="update-actions"><button class="primary" id="updateNow">Cập nhật ngay</button><button class="secondary" id="updateLater">Để sau</button></div></div>
 </div>
@@ -196,7 +208,17 @@ const toolVisuals={
  "Layers":"tool-inflate-alt.webp"
 };
 function toolSlug(name){return name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
-function buildToolPicker(){const sel=document.getElementById("toolPicker");sel.innerHTML='<option value="">▼ Chọn công cụ (English — Tiếng Việt)</option>'+toolGroups.map(g=>`<optgroup label="${g.group}">`+g.items.map(a=>`<option value="tool-${toolSlug(a[0])}">${a[0]} — ${toolVietnamese[a[0]]||""}</option>`).join("")+"</optgroup>").join("")}
+function buildToolMenu(){
+ const root=document.getElementById("toolMenuItems");if(!root)return;
+ root.innerHTML=toolGroups.map(g=>`<div class="tool-menu-group"><strong>${g.group}</strong>${g.items.map(a=>`<button type="button" class="tool-menu-item" role="menuitem" data-tool-target="tool-${toolSlug(a[0])}">${a[0]} — ${toolVietnamese[a[0]]||""}</button>`).join("")}</div>`).join("");
+ root.querySelectorAll("[data-tool-target]").forEach(btn=>btn.addEventListener("click",()=>{
+   const target=document.getElementById(btn.dataset.toolTarget);
+   closeToolMenu();
+   if(target){document.querySelectorAll(".toolcard.target-tool").forEach(x=>x.classList.remove("target-tool"));target.classList.add("target-tool");target.scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>target.classList.remove("target-tool"),2600);}
+ }));
+}
+function closeToolMenu(){const menu=document.getElementById("toolNavMenu"),toggle=document.getElementById("toolNavToggle");if(menu)menu.hidden=true;if(toggle)toggle.setAttribute("aria-expanded","false");}
+
 function renderTools(filter=""){
  const root=document.getElementById("toolLibrary"); if(!root)return;
  const q=filter.trim().toLowerCase();let out="";
@@ -255,17 +277,28 @@ document.getElementById("entries").innerHTML=data.entries.slice().reverse().map(
 document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{data.entries=data.entries.filter(e=>e.id!==b.dataset.del);save();render()});
 }
 function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));["setup","tools","home","products","diary","backup"].forEach(id=>document.getElementById(id).hidden=id!==b.dataset.tab)});
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
+ if(b.id==="toolNavToggle"){
+   const menu=document.getElementById("toolNavMenu"),opening=menu.hidden;
+   document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));
+   ["setup","tools","home","products","diary","backup"].forEach(id=>document.getElementById(id).hidden=id!=="tools");
+   menu.hidden=!opening;b.setAttribute("aria-expanded",String(opening));return;
+ }
+ closeToolMenu();
+ document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));
+ ["setup","tools","home","products","diary","backup"].forEach(id=>document.getElementById(id).hidden=id!==b.dataset.tab);
+});
+document.addEventListener("click",e=>{const menu=document.getElementById("toolNavMenu"),toggle=document.getElementById("toolNavToggle");if(menu&&!menu.hidden&&!menu.contains(e.target)&&!toggle.contains(e.target))closeToolMenu();});
 document.getElementById("saveDiary").onclick=()=>{let e={id:String(Date.now()),date:date.value||new Date().toISOString().slice(0,10),topic:topic.value,achieved:achieved.value,problem:problem.value};if(!e.topic&&!e.achieved&&!e.problem)return;data.entries.push(e);save();topic.value=achieved.value=problem.value="";render()};
 document.getElementById("date").value=new Date().toISOString().slice(0,10);
 document.getElementById("export").onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="so-tien-do-hoc-3d.json";a.click();URL.revokeObjectURL(a.href)};
 document.getElementById("importBtn").onclick=()=>document.getElementById("importFile").click();
 document.getElementById("importFile").onchange=async e=>{try{let d=JSON.parse(await e.target.files[0].text());if(!Array.isArray(d.done)||!Array.isArray(d.entries))throw 0;data={...data,...d};save();render();alert("Đã nhập dữ liệu.")}catch(_){alert("File sao lưu không hợp lệ.")}};
-renderTools();buildToolPicker();document.getElementById("toolPicker").addEventListener("change",e=>{const id=e.target.value;if(!id)return;document.querySelectorAll(".toolcard.target-tool").forEach(x=>x.classList.remove("target-tool"));const target=document.getElementById(id);if(target){target.classList.add("target-tool");target.scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>target.classList.remove("target-tool"),2600)}});
+renderTools();buildToolMenu();
 render();
 
 // Kiểm tra phiên bản mới trên GitHub Pages; không cần GitHub API key.
-const APP_VERSION='1.10.0';
+const APP_VERSION='1.11.0';
 let updateRegistration=null;
 async function checkForAppUpdate(){
   try{

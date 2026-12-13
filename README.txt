@@ -1,3 +1,8 @@
+Bản v1.11.0
+- Bỏ thanh chọn công cụ riêng bên dưới nội dung.
+- Gắn mũi tên xổ xuống vào nút Công cụ trên thanh điều hướng; chạm để mở danh sách công cụ Anh–Việt và chọn để cuộn đến hướng dẫn.
+- Giữ nguyên nội dung học, logo, ảnh và khóa dữ liệu tiến độ cũ.
+
 HOC DIEU KHAC 3D – WEB APP 1.10
 
 Cap nhat 1.10:
