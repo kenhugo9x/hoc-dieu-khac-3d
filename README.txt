@@ -1,3 +1,14 @@
+BẢN v1.13.0
+- Gom 49 tệp hình ảnh .webp và icon .png vào thư mục assets/.
+- Giữ index.html, manifest.webmanifest, sw.js, version.json và README.txt ở thư mục gốc để GitHub Pages/PWA hoạt động đúng.
+- Cập nhật đường dẫn ảnh, icon trong manifest và danh sách cache Service Worker.
+- Giữ nguyên nội dung học, hình ảnh, giao diện, logo và khóa dữ liệu tiến độ sculpt3d-data.
+
+Bản v1.12.0
+- Xóa thanh chọn công cụ độc lập bên dưới phần mô tả.
+- Giữ menu chọn công cụ Anh–Việt gắn với nút Công cụ trên thanh điều hướng.
+- Giữ nguyên nội dung bài học, ảnh minh họa, logo, các tab và khóa lưu tiến độ.
+
 Bản v1.11.0
 - Bỏ thanh chọn công cụ riêng bên dưới nội dung.
 - Gắn mũi tên xổ xuống vào nút Công cụ trên thanh điều hướng; chạm để mở danh sách công cụ Anh–Việt và chọn để cuộn đến hướng dẫn.

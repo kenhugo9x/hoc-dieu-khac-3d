@@ -1,4 +1,4 @@
 {
-  "version": "1.11.0",
-  "notes": "Sắp xếp thanh điều hướng cạnh tiêu đề; gom bài học theo tiêu đề và số lượng bài, mở nhóm để xem nội dung"
+  "version": "1.14.0",
+  "notes": "Xóa triệt để thanh chọn công cụ độc lập; giữ menu xổ xuống trên nút Công cụ."
 }
