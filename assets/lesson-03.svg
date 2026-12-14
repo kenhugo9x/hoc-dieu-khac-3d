@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" role="img" aria-label="Clay và Move">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#111827"/><stop offset="1" stop-color="#202b3b"/></linearGradient>
+ <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#f5d477"/><stop offset="1" stop-color="#b98528"/></linearGradient>
+ <linearGradient id="clay" x2="0.8" y2="1"><stop stop-color="#f0d4bd"/><stop offset="1" stop-color="#98735f"/></linearGradient>
+</defs>
+<rect width="720" height="400" rx="24" fill="url(#bg)"/>
+<rect x="18" y="18" width="684" height="364" rx="18" fill="none" stroke="#475569" stroke-width="2"/>
+<text x="42" y="58" fill="#f1cc68" font-size="25" font-family="Arial,sans-serif" font-weight="700">Clay và Move</text>
+<circle cx="245" cy="225" r="105" fill="url(#clay)"/><path d="M365 225h100m-28-28 28 28-28 28" stroke="url(#gold)" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M510 140c50 15 80 50 80 85s-30 70-80 85" fill="none" stroke="#e7c6aa" stroke-width="18" stroke-linecap="round"/><text x="42" y="365" fill="#b9c3d1" font-size="17" font-family="Arial,sans-serif">Minh họa bài học · Học điêu khắc 3D</text></svg>

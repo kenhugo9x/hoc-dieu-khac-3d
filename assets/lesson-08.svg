@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" role="img" aria-label="Hoàn thiện tượng ngựa">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#111827"/><stop offset="1" stop-color="#202b3b"/></linearGradient>
+ <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#f5d477"/><stop offset="1" stop-color="#b98528"/></linearGradient>
+ <linearGradient id="clay" x2="0.8" y2="1"><stop stop-color="#f0d4bd"/><stop offset="1" stop-color="#98735f"/></linearGradient>
+</defs>
+<rect width="720" height="400" rx="24" fill="url(#bg)"/>
+<rect x="18" y="18" width="684" height="364" rx="18" fill="none" stroke="#475569" stroke-width="2"/>
+<text x="42" y="58" fill="#f1cc68" font-size="25" font-family="Arial,sans-serif" font-weight="700">Hoàn thiện tượng ngựa</text>
+<path d="M120 235c75-90 185-105 305-65 75 25 115-5 155-55l42 18-26 48-68 30-52 83h-28l10-67-58-35-78 5-38 93h-28l10-105-100 20-38 83h-28l10-93z" fill="url(#clay)" stroke="#f0d3bb" stroke-width="6"/><path d="M555 125q-65-45-95-90M570 130q-20-55-5-90" stroke="#d7aa65" stroke-width="12" fill="none" stroke-linecap="round"/><text x="42" y="365" fill="#b9c3d1" font-size="17" font-family="Arial,sans-serif">Minh họa bài học · Học điêu khắc 3D</text></svg>

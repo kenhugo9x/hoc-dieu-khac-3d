@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" role="img" aria-label="Bút cảm ứng · Góc nhìn">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#111827"/><stop offset="1" stop-color="#202b3b"/></linearGradient>
+ <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#f5d477"/><stop offset="1" stop-color="#b98528"/></linearGradient>
+ <linearGradient id="clay" x2="0.8" y2="1"><stop stop-color="#f0d4bd"/><stop offset="1" stop-color="#98735f"/></linearGradient>
+</defs>
+<rect width="720" height="400" rx="24" fill="url(#bg)"/>
+<rect x="18" y="18" width="684" height="364" rx="18" fill="none" stroke="#475569" stroke-width="2"/>
+<text x="42" y="58" fill="#f1cc68" font-size="25" font-family="Arial,sans-serif" font-weight="700">Bút cảm ứng · Góc nhìn</text>
+<circle cx="340" cy="225" r="112" fill="url(#clay)"/><path d="M340 225L545 120" stroke="#efc95d" stroke-width="12" stroke-linecap="round"/><path d="M535 95l35 25-42 10" fill="none" stroke="#efc95d" stroke-width="8"/><path d="M340 225L185 110M340 225L185 330" stroke="#60a5fa" stroke-width="8" stroke-linecap="round"/><circle cx="340" cy="225" r="16" fill="#fff"/><text x="42" y="365" fill="#b9c3d1" font-size="17" font-family="Arial,sans-serif">Minh họa bài học · Học điêu khắc 3D</text></svg>

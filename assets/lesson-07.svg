@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" role="img" aria-label="Thân và bốn chân ngựa">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#111827"/><stop offset="1" stop-color="#202b3b"/></linearGradient>
+ <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#f5d477"/><stop offset="1" stop-color="#b98528"/></linearGradient>
+ <linearGradient id="clay" x2="0.8" y2="1"><stop stop-color="#f0d4bd"/><stop offset="1" stop-color="#98735f"/></linearGradient>
+</defs>
+<rect width="720" height="400" rx="24" fill="url(#bg)"/>
+<rect x="18" y="18" width="684" height="364" rx="18" fill="none" stroke="#475569" stroke-width="2"/>
+<text x="42" y="58" fill="#f1cc68" font-size="25" font-family="Arial,sans-serif" font-weight="700">Thân và bốn chân ngựa</text>
+<path d="M135 185c70-65 165-75 265-45 50 15 90 8 130-18l50 18-30 42-60 22-45 75-18 42h-30l8-62-48-44-70 5-30 92h-32l12-105-90 10-28 85h-30l8-110z" fill="url(#clay)" stroke="#e8c9b0" stroke-width="7" stroke-linejoin="round"/><text x="42" y="365" fill="#b9c3d1" font-size="17" font-family="Arial,sans-serif">Minh họa bài học · Học điêu khắc 3D</text></svg>
