@@ -1,3 +1,9 @@
+BẢN v1.15.0
+- Thêm 14 hình minh họa SVG riêng, mỗi bài học có một hình đặt ngay trong thẻ bài.
+- Hình minh họa hoạt động trong danh sách lộ trình và mục tiến độ.
+- Service Worker đã thêm 14 hình vào bộ nhớ ngoại tuyến.
+- Giữ nguyên nội dung bài học, nhóm bài, menu, logo và khóa dữ liệu sculpt3d-data.
+
 BẢN v1.14.1 – SỬA LỖI HIỂN THỊ MÃ NGUỒN
 - Khôi phục từ mã nguồn sạch v1.13, không dùng đoạn mã chèn sai của v1.14.
 - Không còn đoạn JavaScript hiển thị thành chữ ở cuối trang.

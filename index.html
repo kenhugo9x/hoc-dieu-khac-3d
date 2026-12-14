@@ -16,7 +16,7 @@ main{max-width:760px;margin:auto;padding:16px; padding-bottom:90px}
 .stat b{font-size:22px;display:block;color:var(--gold)}.stat span{font-size:12px;color:var(--muted)}
 .progress{height:9px;background:#30394a;border-radius:20px;overflow:hidden;margin:10px 0 4px}.bar{height:100%;width:0;background:linear-gradient(90deg,#d6a83c,#5ed3a0);transition:width .2s}
 h2{font-size:17px;margin:20px 2px 10px}.week{margin-bottom:12px}.weekhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}.weekhead strong{color:var(--gold)}
-.lesson{display:flex;gap:11px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}.lesson input{width:21px;height:21px;accent-color:#54c995;flex-shrink:0;margin-top:2px}.lesson label{flex:1;line-height:1.35}.lesson small{display:block;color:var(--muted);margin-top:4px;font-size:12px}.lesson.done label{text-decoration:line-through;color:#8e9aaa}
+.lesson{display:flex;gap:11px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}.lesson input{width:21px;height:21px;accent-color:#54c995;flex-shrink:0;margin-top:2px}.lesson label{flex:1;line-height:1.35}.lesson-illustration{display:block;width:100%;max-width:360px;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line);border-radius:10px;margin:0 0 10px;background:#111827}.course-lessons .lesson label{min-width:0}.lesson small{display:block;color:var(--muted);margin-top:4px;font-size:12px}.lesson.done label{text-decoration:line-through;color:#8e9aaa}
 .tabs{display:flex;gap:8px;overflow:auto;padding:4px 0 12px}.tab{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:20px;padding:9px 13px;white-space:nowrap}.tab.active{background:var(--gold);color:#171717;border-color:var(--gold);font-weight:700}
 .header-row{position:relative}
 .tool-nav-toggle{display:inline-flex;align-items:center;gap:7px}
@@ -266,10 +266,10 @@ const courseGroups=[
  {title:"Bài 8 · Cura và chuẩn bị in 3D",indices:[13]}
 ];
 const courseRoot=document.getElementById("courseList");
-courseRoot.innerHTML=courseGroups.map((g,gi)=>`<details class="course-group"><summary><span>${g.title}</span><small>${g.indices.length} bài</small></summary><div class="course-lessons">${g.indices.map(i=>{const l=lessons[i];return `<div class="lesson ${data.done.includes(i)?"done":""}"><input type="checkbox" data-i="${i}" ${data.done.includes(i)?"checked":""}><label>${l[1]}<small>${l[2]}</small></label></div>`}).join("")}</div></details>`).join("");
+courseRoot.innerHTML=courseGroups.map((g,gi)=>`<details class="course-group"><summary><span>${g.title}</span><small>${g.indices.length} bài</small></summary><div class="course-lessons">${g.indices.map(i=>{const l=lessons[i];return `<div class="lesson ${data.done.includes(i)?"done":""}"><input type="checkbox" data-i="${i}" ${data.done.includes(i)?"checked":""}><label><img class="lesson-illustration" src="assets/lesson-${String(i+1).padStart(2,"0")}.svg" alt="Minh họa ${l[1]}" loading="lazy">${l[1]}<small>${l[2]}</small></label></div>`}).join("")}</div></details>`).join("");
 document.querySelectorAll("[data-i]").forEach(x=>x.onchange=()=>{let i=+x.dataset.i;data.done=x.checked?[...new Set([...data.done,i])]:data.done.filter(v=>v!==i);save();render()});
 let n=data.done.length,p=Math.round(n/lessons.length*100);document.getElementById("count").textContent=n+"/14";document.getElementById("percent").textContent=p+"%";document.getElementById("bar").style.width=p+"%";
-document.getElementById("curriculum").innerHTML=lessons.map((l,i)=>`<div class="lesson ${data.done.includes(i)?"done":""}"><span>${data.done.includes(i)?"✓":"○"}</span><label>${l[1]}<small>${l[0]} · ${l[2]}</small></label></div>`).join("");
+document.getElementById("curriculum").innerHTML=lessons.map((l,i)=>`<div class="lesson ${data.done.includes(i)?"done":""}"><span>${data.done.includes(i)?"✓":"○"}</span><label><img class="lesson-illustration" src="assets/lesson-${String(i+1).padStart(2,"0")}.svg" alt="Minh họa ${l[1]}" loading="lazy">${l[1]}<small>${l[0]} · ${l[2]}</small></label></div>`).join("");
 document.getElementById("milestones").innerHTML=products.map((m,i)=>`<div class="milestone"><label><input type="checkbox" data-p="${i}" ${data.productDone.includes(i)?"checked":""}> <strong>${m[0]}</strong></label><span class="hint">${m[1]}</span></div>`).join("");
 document.querySelectorAll("[data-p]").forEach(x=>x.onchange=()=>{let i=+x.dataset.p;data.productDone=x.checked?[...new Set([...data.productDone,i])]:data.productDone.filter(v=>v!==i);save();render()});
 document.getElementById("entries").innerHTML=data.entries.slice().reverse().map(e=>`<div class="card" style="margin-top:10px"><strong>${esc(e.date)} · ${esc(e.topic)}</strong><p>${esc(e.achieved)}</p><p class="hint">${esc(e.problem)}</p><button class="secondary" data-del="${e.id}">Xóa ghi chú</button></div>`).join("");
@@ -297,7 +297,7 @@ renderTools();buildToolMenu();
 render();
 
 // Kiểm tra phiên bản mới trên GitHub Pages; không cần GitHub API key.
-const APP_VERSION='1.14.1';
+const APP_VERSION='1.15.0';
 let updateRegistration=null;
 async function checkForAppUpdate(){
   try{
