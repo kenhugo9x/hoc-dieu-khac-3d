@@ -1,4 +1,4 @@
 {
-  "version": "1.15.0",
-  "notes": "Bổ sung hình minh họa riêng cho cả 14 bài học trong lộ trình; giữ nguyên nội dung và dữ liệu tiến độ."
+  "version": "1.17.0",
+  "notes": "Hiển thị ảnh tham khảo thật trực tiếp trong từng bài; mở rộng hướng dẫn từng bước, bài tập và lỗi thường gặp; bỏ thumbnail SVG cũ khỏi màn hình lộ trình."
 }

@@ -1,3 +1,9 @@
+BẢN v1.16.0
+- Bổ sung ảnh chụp màn hình/mẫu điêu khắc thực tế từ Nomad Sculpt, Blender và Cura; mỗi bài có liên kết nguồn/ghi công.
+- Thêm hướng dẫn từng bước, bài tập và lỗi thường gặp cho đủ 14 bài.
+- Ảnh tải từ nguồn web khi có Internet; các nội dung bài học vẫn dùng được khi offline, ảnh bên ngoài cần mạng để hiển thị.
+- Giữ nguyên lộ trình, dữ liệu tiến độ sculpt3d-data, giao diện và thư viện công cụ.
+
 BẢN v1.15.0
 - Thêm 14 hình minh họa SVG riêng, mỗi bài học có một hình đặt ngay trong thẻ bài.
 - Hình minh họa hoạt động trong danh sách lộ trình và mục tiến độ.
