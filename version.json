@@ -1,4 +1,4 @@
 {
-  "version": "1.17.0",
-  "notes": "Hiển thị ảnh tham khảo thật trực tiếp trong từng bài; mở rộng hướng dẫn từng bước, bài tập và lỗi thường gặp; bỏ thumbnail SVG cũ khỏi màn hình lộ trình."
+  "version": "1.18.0",
+  "notes": "Icon Học 3D mới sắc nét trên màn hình chính; mỗi bài một ảnh riêng; hướng dẫn chia Bước 1, Bước 2… kèm công cụ, thông số và lỗi thường gặp."
 }

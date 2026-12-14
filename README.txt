@@ -1,3 +1,10 @@
+BẢN v1.18.0
+- Icon mới: nền tối đặc bo góc, viền vàng #F5C451, tượng bán thân và chữ 3D lớn; PNG 512x512 gắn dạng data URI vào icon, apple-touch-icon và manifest; thay assets/icon-192.png, icon-512.png; thêm assets/icon.svg.
+- Header dùng cùng icon thay cho emoji.
+- Mỗi bài một ảnh riêng, không còn ảnh trùng giữa các bài. Thêm 2 ảnh minh họa mới: assets/lesson-02-camera-gestures.webp, assets/lesson-13-blender-export-stl.webp.
+- Viết lại hướng dẫn 14 bài theo Bước 1, Bước 2…: tên công cụ, thông số gợi ý, bài tập, lỗi thường gặp.
+- Giữ nguyên tab, menu Công cụ, accordion, khóa tiến độ sculpt3d-data. Service Worker cache hoc-3d-v18.
+
 BẢN v1.16.0
 - Bổ sung ảnh chụp màn hình/mẫu điêu khắc thực tế từ Nomad Sculpt, Blender và Cura; mỗi bài có liên kết nguồn/ghi công.
 - Thêm hướng dẫn từng bước, bài tập và lỗi thường gặp cho đủ 14 bài.
