@@ -1,3 +1,11 @@
+BẢN v1.14.1 – SỬA LỖI HIỂN THỊ MÃ NGUỒN
+- Khôi phục từ mã nguồn sạch v1.13, không dùng đoạn mã chèn sai của v1.14.
+- Không còn đoạn JavaScript hiển thị thành chữ ở cuối trang.
+- Thanh chọn công cụ riêng không có trong HTML; giữ menu Công cụ xổ xuống trên thanh điều hướng.
+- Giữ nguyên cấu trúc assets/ và các đường dẫn hình ảnh, icon.
+- Giữ nguyên nội dung bài học, hình minh họa, giao diện, logo và khóa dữ liệu tiến độ sculpt3d-data.
+- Cập nhật APP_VERSION, version.json và Service Worker cache.
+
 BẢN v1.13.0
 - Gom 49 tệp hình ảnh .webp và icon .png vào thư mục assets/.
 - Giữ index.html, manifest.webmanifest, sw.js, version.json và README.txt ở thư mục gốc để GitHub Pages/PWA hoạt động đúng.

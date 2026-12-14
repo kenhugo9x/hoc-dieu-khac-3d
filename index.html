@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#151923"><meta name="description" content="Sổ học điêu khắc 3D và in 3D">
 <link rel="manifest" href="manifest.webmanifest">
-<title>Học 3D – Lộ trình 1.14</title>
+<title>Học 3D – Lộ trình 1.14.1</title>
 <style>
 :root{--bg:#10141d;--panel:#1b2230;--panel2:#222c3c;--text:#f4f6fb;--muted:#aab4c5;--gold:#e4b84c;--green:#5ed3a0;--line:#354154}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#111827,#0d1118 65%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
@@ -40,17 +40,13 @@ button{cursor:pointer}.primary{background:var(--gold);border:0;border-radius:11p
 .tool-example-note{font-size:11px;color:var(--muted);margin:-5px 0 10px}
 .toolcard p{margin:5px 0;line-height:1.45}
 .toolcard b{color:#dce4f2}.tag{display:inline-block;background:#30394a;color:#e8d39a;border-radius:20px;padding:3px 8px;font-size:11px;margin:2px 3px 5px 0}
-.searchbox{position:sticky;top:105px;z-index:2;background:var(--bg);padding:7px 0}.tool-picker{width:100%;background:#111722;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:13px;font:inherit}.setup-grid{display:grid;gap:12px}.course-group{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:10px 0;overflow:hidden}.course-group summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px;cursor:pointer;color:var(--gold);font-weight:700}.course-group summary::-webkit-details-marker{display:none}.course-group summary:after{content:"＋";color:var(--gold);font-size:18px;margin-left:5px}.course-group[open]>summary:after{content:"−"}.course-group summary small{color:var(--muted);font-weight:500;white-space:nowrap}.course-group .setup-grid{padding:0 12px 12px}.course-lessons{padding:0 14px 10px}.course-lessons .lesson:first-child{border-top:1px solid var(--line)}
+setup-grid{display:grid;gap:12px}.course-group{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:10px 0;overflow:hidden}.course-group summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px;cursor:pointer;color:var(--gold);font-weight:700}.course-group summary::-webkit-details-marker{display:none}.course-group summary:after{content:"＋";color:var(--gold);font-size:18px;margin-left:5px}.course-group[open]>summary:after{content:"−"}.course-group summary small{color:var(--muted);font-weight:500;white-space:nowrap}.course-group .setup-grid{padding:0 12px 12px}.course-lessons{padding:0 14px 10px}.course-lessons .lesson:first-child{border-top:1px solid var(--line)}
 @media(max-width:700px){.header-row{align-items:center;flex-direction:row;gap:8px}.brand{flex:0 0 142px;min-width:142px}.header-row .tabs{flex:1;width:auto;min-width:0}.tab{padding:7px 8px;font-size:10px}h1{font-size:15px}header p{font-size:9px}}.setup-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}.setup-card h3{margin:0 0 8px;color:var(--gold);font-size:16px}.setup-card p,.setup-card li{line-height:1.5}.setup-card ul,.setup-card ol{padding-left:21px}.setup-card li{margin:6px 0}.toolcard.target-tool{outline:2px solid var(--gold);box-shadow:0 0 0 4px #e4b84c22}
 .milestone{padding:12px 0;border-top:1px solid var(--line)}.milestone strong{display:block;margin-bottom:4px}
 footer{text-align:center;color:var(--muted);font-size:11px;padding:22px}
 .update-backdrop{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:22px;z-index:99}
 .update-backdrop.show{display:flex}.update-dialog{width:min(100%,420px);background:#1b2230;border:1px solid #59657a;border-radius:18px;padding:20px;box-shadow:0 18px 60px #0009}
 .update-dialog h2{margin:0 0 9px;color:var(--gold);font-size:20px}.update-dialog p{color:var(--muted);line-height:1.5}.update-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.update-status{font-size:12px;color:var(--muted);min-height:18px}
-
-/* v1.14: defensively hide the obsolete standalone tool search/picker row */
-#tools .searchbox, #tools #toolPicker, #tools .tool-picker,
-#tools label[for="toolPicker"]{display:none!important}
 </style></head>
 <body>
 <header><div class="header-row"><div class="brand"><h1>🗿 Học điêu khắc 3D</h1><p>Sổ học tập • Nomad Sculpt · Blender · Cura</p></div>
@@ -301,7 +297,7 @@ renderTools();buildToolMenu();
 render();
 
 // Kiểm tra phiên bản mới trên GitHub Pages; không cần GitHub API key.
-const APP_VERSION='1.14.0';
+const APP_VERSION='1.14.1';
 let updateRegistration=null;
 async function checkForAppUpdate(){
   try{
@@ -343,19 +339,4 @@ if('serviceWorker' in navigator){
     checkForAppUpdate();
   });
 }else{window.addEventListener('load',checkForAppUpdate);}
-</script>
-
-// v1.14: remove any legacy standalone tool picker from the tools page.
-function removeLegacyToolPicker(){
-  const tools=document.getElementById("tools");if(!tools)return;
-  const picker=tools.querySelector("#toolPicker,select.tool-picker");
-  if(picker){const row=picker.closest(".searchbox")||picker.parentElement;if(row)row.remove();else picker.remove();}
-  tools.querySelectorAll("label").forEach(label=>{
-    if(/Chọn công cụ để đi thẳng đến hướng dẫn/i.test(label.textContent||"")){
-      const row=label.closest(".searchbox")||label.parentElement;if(row)row.remove();
-    }
-  });
-}
-if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",removeLegacyToolPicker,{once:true});}
-else{removeLegacyToolPicker();}
-</body></html>
+</script></body></html>

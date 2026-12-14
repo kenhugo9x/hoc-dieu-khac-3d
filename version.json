@@ -1,4 +1,4 @@
 {
-  "version": "1.14.0",
-  "notes": "Xóa triệt để thanh chọn công cụ độc lập; giữ menu xổ xuống trên nút Công cụ."
+  "version": "1.14.1",
+  "notes": "Khôi phục mã nguồn sạch từ v1.13; loại bỏ CSS dư của thanh chọn công cụ cũ; giữ menu Công cụ trên thanh đầu và toàn bộ tài nguyên."
 }
